@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#232c52" />
+    <title>بيانات السجل التجاري | المركز السعودي للتنافسية والأعمال</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="cityscape" aria-hidden="true">
+        <span class="tower tower--left"></span>
+        <span class="tower tower--center"></span>
+        <span class="tower tower--right"></span>
+        <span class="city-lights"></span>
+      </div>
+      <nav class="topbar page-width" aria-label="القائمة الرئيسية">
+        <a class="brand" href="#" aria-label="المركز السعودي للتنافسية والأعمال">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 9c-1.6 6.2-1.5 10.1 0 14.7M31 18C23 8 15 9 11 11c6 2 11 5.2 16.4 11M33 18c8-10 16-9 20-7-6 2-11 5.2-16.4 11M32 21C24 17 18 18 13 21c7 1 12 3.4 19 7 7-3.6 12-6 19-7-5-3-11-4-19-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M31.5 24v24m-9 0h18m-24 5c8-1 14-4 18-8 4 4 10 7 18 8M9 34c9 0 15 2 23 6 8-4 14-6 23-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-copy">
+            <strong>المركز السعودي للتنافسية والأعمال</strong>
+            <span class="brand-english" dir="ltr">SAUDI COMPETITIVENESS &amp; BUSINESS CENTER</span>
+            <span class="brand-tayseer">تيسير <b dir="ltr">| TAYSEER</b></span>
+          </span>
+        </a>
+        <div class="header-actions" dir="ltr">
+          <a class="platform-button" href="#">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 3.5H16v4.6M15.7 4 9 10.7M15 10v5.5H4.5V5H10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>منصة الأعمال</span>
+          </a>
+          <button type="button" class="small-button" aria-label="English">En</button>
+          <button type="button" class="small-button" id="font-scale-toggle" aria-label="تكبير الخط" aria-pressed="false">A+</button>
+        </div>
+      </nav>
+      <div class="hero-title page-width">
+        <h1>بيانات السجل التجاري</h1>
+      </div>
+    </header>
+
+    <main class="page-width content">
+      <aside class="notice" role="note">
+        <span class="info-icon" aria-hidden="true">i</span>
+        <p id="disclaimer"></p>
+      </aside>
+
+      <section class="registration-card card" aria-label="بيانات السجل التجاري">
+        <div class="registration-heading">
+          <div class="company">
+            <div class="company-emblem" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M24 7c-1 4.5-1 7 0 10M23.5 13c-5.5-7-11-6.5-14-5 4.5 1.5 8 3.8 11.5 7.5M24.5 13c5.5-7 11-6.5 14-5-4.5 1.5-8 3.8-11.5 7.5M24 16c-6-3-10-2.5-14 .5 5 .6 8 2.4 14 5 6-2.6 9-4.4 14-5-4-3-8-3.5-14-.5M24 20v17m-7 0h14m-18 4c6-.7 9-3 11-5 2 2 5 4.3 11 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <span class="heading-divider" aria-hidden="true"></span>
+            <div class="company-title">
+              <h2 id="company-name"></h2>
+              <span class="status-badge" id="company-status"></span>
+            </div>
+          </div>
+          <div class="metadata" id="metadata"></div>
+        </div>
+
+        <div class="fields-grid" id="primary-fields"></div>
+        <div class="fields-grid fields-grid--three" id="secondary-fields"></div>
+
+        <div class="contact-section">
+          <h3>بيانات الاتصال</h3>
+          <div class="fields-grid fields-grid--three" id="contact-fields"></div>
+        </div>
+      </section>
+
+      <section class="list-card card" aria-labelledby="activities-title">
+        <h2 id="activities-title">قائمة أنشطة السجل التجاري</h2>
+        <div class="activity-list" id="activities-list"></div>
+      </section>
+
+      <section class="list-card managers-card card" aria-labelledby="managers-title">
+        <h2 id="managers-title">قائمة المديرين</h2>
+        <div class="manager-list" id="managers-list"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main page-width">
+        <div class="footer-links" id="footer-links"></div>
+        <div class="sdaia">
+          <span>تطوير الهيئة السعودية للبيانات والذكاء الاصطناعي</span>
+          <div class="sdaia-mark" aria-label="SDAIA">
+            <span class="sdaia-symbol" aria-hidden="true">✣</span>
+            <span><b dir="ltr">SDAIA</b><small dir="ltr">Saudi Data &amp; AI Authority</small></span>
+          </div>
+        </div>
+      </div>
+      <div class="copyright" id="copyright"></div>
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>
