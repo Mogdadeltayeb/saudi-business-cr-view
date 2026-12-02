@@ -35,9 +35,30 @@ const registrationData = {
     "صناعة الخبز البلدي المحلي 107110",
     "إعداد وتجهيز الحلويات 107182",
     "تأجير الحافلات بسائق 492244",
-    "تأجير السيارات بسائق 492250"
+    "تأجير السيارات بسائق 492250",
+    "النقل الثقيل للبضائع 492300",
+    "تأجير الشاحنات مع السائق 492306",
+    "النقل الخفيف للبضائع 492311",
+    "تشغيل مرافق التخزين لجميع أنواع البضائع باستثناء المواد الغذائية 521011",
+    "خدمات شحن وتفريغ السلع بصفة عامة 521012",
+    "المخازن العامة التي تضم مجموعة متنوعة من السلع 521093",
+    "مخازن المواد الغذائية الجافة 521098",
+    "تشغيل محطات انطلاق ووصول الحافلات 522102",
+    "النقل السطحي 522323",
+    "تحميل وتفريغ البضائع وأمتعة الركاب بغض النظر عن وسيلة النقل 522401",
+    "الوساطة في نقل البضائع 522406",
+    "توجيه مركبات الأجرة 522922",
+    "الخدمات اللوجستية 522931",
+    "المطاعم مع الخدمة 561010",
+    "محلات الوجبات السريعة ( تشمل محلات البيتزاء ) 561031",
+    "محلات شوي الأسماك والمأكولات البحرية 561092",
+    "محلات تقديم المشروبات الكوفي شوب 563011",
+    "تقديم العصائر الطازجة و المشروبات الباردة 563020",
+    "تركيب وتجميع لوحات النيون 731030",
+    "تأجير سيارات ركاب بدون سائق 771010",
+    "تأجير شاحنات بدون سائق 771020",
+    "تأجير حافلات بدون سائق 771030"
   ],
-  additionalActivities: 22,
   managers: ["محجوب خوجلي محجوب خوجلي"],
   footerLinks: ["الأسئلة الشائعة", "الشروط والأحكام", "سياسة الخصوصية"],
   copyright: "جميع الحقوق محفوظة للمركز السعودي للتنافسية والأعمال 2026 . الإصدار 1.1.9"
@@ -116,7 +137,8 @@ registrationData.company.metadata.forEach((item) => {
 });
 
 const activities = document.getElementById("activities-list");
-registrationData.activities.forEach((activity) => {
+const visibleActivityCount = 4;
+registrationData.activities.slice(0, visibleActivityCount).forEach((activity) => {
   const chip = document.createElement("span");
   chip.className = "activity-chip";
   chip.textContent = activity;
@@ -125,8 +147,63 @@ registrationData.activities.forEach((activity) => {
 const more = document.createElement("a");
 more.className = "activity-more";
 more.href = "#";
-more.textContent = `+ ${registrationData.additionalActivities} نشاطاً آخر`;
+more.textContent = `+ ${registrationData.activities.length - visibleActivityCount} نشاطاً آخر`;
+more.setAttribute("aria-haspopup", "dialog");
+more.setAttribute("aria-controls", "activities-overlay");
 activities.append(more);
+
+const drawerOverlay = document.getElementById("activities-overlay");
+const drawerClose = document.getElementById("drawer-close");
+const drawerActivities = document.getElementById("drawer-activities");
+let drawerCloseTimer;
+
+registrationData.activities.forEach((activity) => {
+  const chip = document.createElement("span");
+  chip.className = "drawer-activity";
+  chip.textContent = activity;
+  drawerActivities.append(chip);
+});
+
+function openActivitiesDrawer() {
+  window.clearTimeout(drawerCloseTimer);
+  drawerOverlay.hidden = false;
+  drawerOverlay.inert = false;
+  drawerOverlay.setAttribute("aria-hidden", "false");
+  requestAnimationFrame(() => {
+    if (!drawerOverlay.inert) drawerOverlay.classList.add("is-open");
+  });
+  document.body.classList.add("drawer-open");
+  drawerClose.focus();
+}
+
+function closeActivitiesDrawer() {
+  if (drawerOverlay.hidden) return;
+  drawerOverlay.classList.remove("is-open");
+  drawerOverlay.inert = true;
+  drawerOverlay.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("drawer-open");
+  more.focus();
+  drawerCloseTimer = window.setTimeout(() => {
+    drawerOverlay.hidden = true;
+  }, 300);
+}
+
+more.addEventListener("click", (event) => {
+  event.preventDefault();
+  openActivitiesDrawer();
+});
+drawerClose.addEventListener("click", closeActivitiesDrawer);
+drawerOverlay.addEventListener("click", (event) => {
+  if (event.target === drawerOverlay) closeActivitiesDrawer();
+});
+document.addEventListener("keydown", (event) => {
+  if (drawerOverlay.hidden) return;
+  if (event.key === "Escape") closeActivitiesDrawer();
+  if (event.key === "Tab") {
+    event.preventDefault();
+    drawerClose.focus();
+  }
+});
 
 const managers = document.getElementById("managers-list");
 registrationData.managers.forEach((manager) => {
